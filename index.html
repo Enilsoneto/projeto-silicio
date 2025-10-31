@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Projeto Silício</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#9b59b6">
+  <link rel="icon" type="image/png" href="logo-silicio.png">
+
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <img src="logo-silicio.png" alt="Logo Silício">
+        <div class="brand">
+          <h1>Projeto Silício</h1>
+          <p>Explorando elementos — Ósmio, Lutécio, Sódio, Titânio, Cobalto e Enxofre.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="themeToggle" class="btn" aria-label="Alternar tema">🌗 Tema</button>
+        <button id="clearAll" class="btn" aria-label="Limpar dados">🗑 Limpar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="composer">
+        <input id="title" placeholder="Título da publicação">
+        <textarea id="body" placeholder="Descrição, local, curiosidades..."></textarea>
+
+        <div class="composer-buttons">
+          <label class="btn" for="files">📁 Adicionar fotos/vídeos</label>
+          <input id="files" type="file" accept="image/*,video/*" multiple style="display:none">
+          <button id="publish" class="btn primary">💎 Publicar localmente</button>
+        </div>
+
+        <div id="filesPreview" class="files-preview"></div>
+      </section>
+
+      <section><div class="posts" id="posts"></div></section>
+    </main>
+
+    <footer><small>© 2025 Projeto Silício — Tema Ametista</small></footer>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Registro do Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(reg => console.log('✅ Service Worker registrado:', reg.scope))
+          .catch(err => console.error('❌ Erro ao registrar Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
